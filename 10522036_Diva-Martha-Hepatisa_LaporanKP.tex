@@ -1,0 +1,372 @@
+\documentclass[a4paper,12pt]{report}
+
+% package
+\usepackage{graphicx}
+\usepackage[a4paper, left=2.5cm, right=2.5cm, bottom=2.5cm, top=3.5cm, headheight=2.2cm]{geometry}
+\usepackage{anyfontsize}
+\usepackage{parskip}
+\usepackage{setspace} %spacing
+\usepackage{fancyhdr} %header
+\usepackage{lipsum}
+\usepackage{tocloft}
+\usepackage{titlesec}
+
+%ubah basic command
+\renewcommand{\contentsname}{DAFTAR ISI}
+\renewcommand{\chaptername}{BAB}
+\renewcommand{\bibname}{DAFTAR PUSTAKA}
+\renewcommand{\appendixname}{Lampiran}
+
+%atur format/layout judul BAB menggunakan titlesec
+\titleformat{\chapter}[display]
+	{\normalfont\bfseries\centering}
+	{\chaptertitlename\ \thechapter}
+	{0.5em}
+	{\MakeUppercase}
+%pengaturan untuk section
+\titleformat{\section}[hang]
+	{\normalfont\normalsize\bfseries}
+	{\thesection}
+	{0.5em}
+	{}
+%pengaturan untuk sub-section
+\titleformat{\subsection}[hang]
+{\normalfont\normalsize\bfseries}
+{\thesubsection}
+{0.5em}
+{}
+\titlespacing*{\subsection}{2.5em}{1.5ex}{1.5ex}
+
+%biar spacing chapter ga jauh
+\titlespacing*{\chapter}{0pt}{0pt}{15pt}
+\titlespacing*{\section}{0pt}{2ex}{2ex}
+
+% header
+\pagestyle{fancy}
+% definisi header fancy
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=1.8cm]{logo_itb_1024.png}} %logokiri
+\fancyhead[C]{\begin{tabular}{c}
+		\textbf{LAPORAN KERJA PRAKTIK}\\
+		\textbf{PT DONGJIN INDONESIA}\\
+		\tiny 
+\end{tabular}}
+\fancyhead[R]{\includegraphics[height=1.3cm]{dongjin.png}} %logokanan
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+% definisi header plain
+\fancypagestyle{plain}{%
+	\fancyhf{}
+	\fancyhead[L]{\includegraphics[height=1.8cm]{logo_itb_1024.png}} %logokiri
+	\fancyhead[C]{\begin{tabular}{c}
+			\textbf{LAPORAN KERJA PRAKTIK}\\
+			\textbf{PT DONGJIN INDONESIA}\\
+			\tiny 
+	\end{tabular}}
+	\fancyhead[R]{\includegraphics[height=1.3cm]{dongjin.png}} %logokanan
+	\renewcommand{\headrulewidth}{0.4pt}
+	\fancyfoot[C]{\thepage}%
+}
+
+
+\begin{document}
+\onehalfspacing
+
+	% cover
+	\begin{titlepage}
+		\newgeometry{top=2.5cm, left=2.5cm, right=2.5cm, bottom=2.5cm} 
+		\thispagestyle{empty}
+		\centering
+		{\normalsize \bfseries LAPORAN KERJA PRAKTIK KI4212\par}
+		\vspace{0.3cm}
+		{\normalsize \bfseries EVALUASI KINERJA PROSES PRODUKSI HIDRAZODIKARBONAMIDA (HDCA) MENGGUNAKAN PENGENDALIAN PROSES STATISTIK (SPC)}
+		\vspace{5cm}
+		
+		\includegraphics[width=0.35\textwidth]{logo_itb_1024.png}\par
+		\vfill
+		
+		Disusun oleh:\par
+		\vspace{0.5cm}
+		Diva Martha Hepatisa (10522036)
+		\vspace{2cm}
+		
+		{\normalsize \bfseries PROGRAM STUDI KIMIA\par}
+		{\normalsize \bfseries FAKULTAS MATEMATIKA DAN ILMU PENGETAHUAN ALAM\par}
+		{\normalsize \bfseries INSTITUT TEKNOLOGI BANDUNG\par}
+		{\normalsize \bfseries 2025\par}
+	\end{titlepage}
+	\restoregeometry
+
+	%lembar pengesahan
+	\addcontentsline{toc}{chapter}{LEMBAR PENGESAHAN}
+	\thispagestyle{fancy}
+	\begin{center}
+		%1
+		\pagenumbering{roman}
+		\textbf{LEMBAR PENGESAHAN}\\
+		\vspace{1cm}
+		\textbf{LAPORAN KERJA PRAKTIK}\\
+		\textbf{"Evaluasi Kinerja Proses Produksi Hidrazodikarbonamida (HDCA) Menggunakan Pengendalian Proses Statistik (SPC)"}\\
+		\textbf{PT DONGJIN INDONESIA}\\
+		\vspace{0.5cm}
+		yang disusun dalam rangka program kerja praktik pada periode:\\
+		1 Juli 2025 - 22 Agustus 2025\\
+		oleh mahasiswa di bawah ini:\\
+		\begin{table}[h]
+			\centering
+			\begin{tabular}{lll}
+				Nama & : & Diva Martha Hepatisa\\
+				NIM & : & 10522036\\
+				Program Studi & : & Kimia\\
+			\end{tabular}
+		\end{table}
+		Telah diterima dan disetujui untuk menyelesaikan mata kuliah\\
+		\textbf{Kerja Praktik KI4212}\\
+		\vfill
+		Cilegon, 22 Agustus 2025\\
+		\vspace{2cm}
+		Mengetahui,\\
+		Pembimbing Perusahaan\\
+		\includegraphics[width=0.3\textwidth]{Pak_Cepiadi.png}\\
+		\textbf{\underline{Cepiadi}}\\
+		\textit{Manager Human Resource and Development}
+		%2
+		\newpage
+		\thispagestyle{fancy}
+		\textbf{LEMBAR PENGESAHAN}\\
+		\vspace{1cm}
+		\textbf{LAPORAN KERJA PRAKTIK}\\
+		\textbf{"Evaluasi Kinerja Proses Produksi Hidrazodikarbonamida (HDCA) Menggunakan Pengendalian Proses Statistik (SPC)"}\\
+		\textbf{PT DONGJIN INDONESIA}\\
+		\vspace{0.5cm}
+		yang disusun dalam rangka program kerja praktik pada periode:\\
+		1 Juli 2025 - 22 Agustus 2025\\
+		oleh mahasiswa di bawah ini:\\
+		\begin{table}[h]
+			\centering
+			\begin{tabular}{lll}
+				Nama & : & Diva Martha Hepatisa\\
+				NIM & : & 10522036\\
+				Program Studi & : & Kimia\\
+			\end{tabular}
+		\end{table}
+		Telah diterima dan disetujui untuk menyelesaikan mata kuliah\\
+		\textbf{Kerja Praktik KI4212}\\
+		\vfill
+		Cilegon, 22 Agustus 2025\\
+		\vspace{2cm}
+		Mengetahui,\\
+		Departemen Produksi \textit{Section 3},\\
+		\begin{table}[h]
+			\centering
+			\begin{tabular}{cc}
+				Pembimbing Perusahaan & Pembimbing Perusahaan\\
+				\includegraphics[width=0.3\textwidth]{Pak_Agus.png} & \includegraphics[width=0.3\textwidth]{Pak_Eko.png}\\
+				\textbf{\underline{Agus Mulyadi}} & \textbf{\underline{Arman Eko Prasetyo}}\\
+				\textit{Assistant Manager Section 3} & \textit{Supervisor}\\
+			\end{tabular}
+		\end{table}
+		%3
+		\newpage
+		\thispagestyle{fancy}
+		\textbf{LEMBAR PENGESAHAN}\\
+		\vspace{1cm}
+		\textbf{LAPORAN KERJA PRAKTIK}\\
+		\textbf{"Evaluasi Kinerja Proses Produksi Hidrazodikarbonamida (HDCA) Menggunakan Pengendalian Proses Statistik (SPC)"}\\
+		\textbf{PT DONGJIN INDONESIA}\\
+		\vspace{0.5cm}
+		yang disusun dalam rangka program kerja praktik pada periode:\\
+		1 Juli 2025 - 22 Agustus 2025\\
+		oleh mahasiswa di bawah ini:\\
+		\begin{table}[h]
+			\centering
+			\begin{tabular}{lll}
+				Nama & : & Diva Martha Hepatisa\\
+				NIM & : & 10522036\\
+				Program Studi & : & Kimia\\
+			\end{tabular}
+		\end{table}
+		Telah diterima dan disetujui untuk menyelesaikan mata kuliah\\
+		\textbf{Kerja Praktik KI4212}\\
+		\vfill
+		Cilegon, 22 Agustus 2025\\
+		\vspace{2cm}
+		Mengetahui,\\
+		Departemen Produksi \textit{Section 3},\\
+		\begin{table}[h]
+			\centering
+			\begin{tabular}{cc}
+				Pembimbing Perusahaan & Pembimbing Perusahaan\\
+				\includegraphics[width=0.3\textwidth]{Pak_Dion.png} & \includegraphics[width=0.3\textwidth]{Pak_Adenan.png}\\
+				\textbf{\underline{Dion Jamal, S.Si., M.Si.}} & \textbf{\underline{Adenan Lutfi}}\\
+				\textit{Assistant Manager QA} & \textit{Section Chief}\\
+			\end{tabular}
+		\end{table}
+	\end{center}
+		
+	%kata pengantar
+	\newpage
+	\addcontentsline{toc}{chapter}{KATA PENGANTAR}
+	\thispagestyle{fancy}
+	\begin{center}
+		\textbf{KATA PENGANTAR}\\
+	\end{center}
+	\vspace{0.5cm}
+	Assalamualaikum Warahmatullahi Wabarakatuh,\\
+	xxx\\
+	\begin{flushright}
+		Cilegon, 22 Agustus 2025\\
+		Penulis,\\
+		\includegraphics[width=0.3\textwidth]{ttd-saya.png}\\
+		\textbf{\underline{Diva Martha Hepatisa}}\\
+		(10522036)
+	\end{flushright}
+	
+	%daftar isi
+	\newpage
+	\addcontentsline{toc}{chapter}{DAFTAR ISI}
+	\thispagestyle{fancy}
+	\begin{center}
+		\textbf{DAFTAR ISI}\\
+	\end{center}
+	\vspace{0.5cm}
+	%hanya cetak daftar isi
+	\makeatletter
+	\begingroup 
+	\renewcommand*\l@chapter[2]{%
+		\ifnum \c@tocdepth >\m@ne
+		\addpenalty{-\@highpenalty}%
+		\vskip 0.3em \@plus\p@%
+		\setlength\@tempdima{1.5em}%
+		\begingroup
+		\parindent \z@ \rightskip \@pnumwidth
+		\parfillskip -\@pnumwidth
+		\leavevmode \bfseries
+		\advance\leftskip\@tempdima
+		\hskip -\leftskip
+		#1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+		\penalty\@highpenalty
+		\endgroup
+		\fi}
+	\@starttoc{toc}
+	\endgroup 
+	\makeatother
+	
+	% daftar gambar
+	\newpage
+	\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+	\thispagestyle{fancy}
+	\begin{center}
+		\textbf{DAFTAR GAMBAR}\\
+	\end{center}
+	\vspace{0.5cm}
+	\makeatletter
+	\@starttoc{lof}
+	\makeatother
+	
+	% daftar tabel
+	\newpage
+	\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+	\thispagestyle{fancy}
+	\begin{center}
+		\textbf{DAFTAR TABEL}\\
+	\end{center}
+	\vspace{0.5cm}
+	\makeatletter
+	\@starttoc{lot}
+	\makeatother
+	
+	%bab1
+	\chapter{PENDAHULUAN}
+	\section{Latar Belakang}
+	\section{Rumusan Masalah}
+	Berdasarkan latar belakang dan pelaksanaan kerja praktik pada Departemen Produksi \textit{Section 3}, berikut rumusan masalah yang dirumuskan:
+	\begin{enumerate}
+		\item Bagaimana alur proses produksi HDCA dari tahap pencampuran bahan baku di
+		\textit{dissolver} hingga produk akhir di proses Pannavis, berdasarkan observasi DCS dan data
+		operasional?
+		\item Bagaimana tingkat stabilitas dan kapabilitas proses yang berjalan saat ini jika diukur berdasarkan parameter sisa hidrazin hidrat (H/H)?
+		\item Bagaimana hubungan antara volume produksi, efisiensi proses, dan parameter
+		operasional kunci (konsentrasi sisa H/H) jika dianalisis secara agregat bulanan, dan
+		bagaimana analisis ini dapat memberi konteks pada temuan variabilitas proses pada
+		analisis stabilitas dan kapabilitas?
+	\end{enumerate}
+	\section{Tujuan Kerja Praktik}
+	Berdasarkan rumusan masalah, tujuan dari penelitian ini adalah sebagai berikut:
+	\begin{enumerate}
+		\item Menjelaskan seluruh alur proses produksi HDCA berdasarkan observasi DCS dan data
+		operasional.
+		\item Menganalisis stabilitas dan kapabilitas proses HDCA menggunakan Statistical
+		Process Control (SPC).
+		\item Menganalisis kinerja proses produksi secara makro (agregat bulanan) antara target produksi, efesiensi, dan parameter operasional sebagai konteks penjelasan dari temuan
+		variabilitas pada analisis stabilitas dan kapabilitas.
+	\end{enumerate}
+	\section{Ruang Lingkup Kerja}
+	\section{Manfaat Program}
+	
+	%bab2
+	\chapter{PROFIL LEMBAGA}
+	\section{Penjelasan Umum}
+	\section{Sejarah Singkat}
+	\section{Visi, Misi, dan Inovasi}
+	
+	%bab3
+	\chapter{TINJAUAN PUSTAKA}
+	\onehalfspacing
+	\section{Hidrazodikarbonamida (HDCA)}
+	\section{Statistical Process Control (SPC)}
+	Pengendalian proses statistik (\textit{Statistical Process Control}, SPC) merupakan sebuah pendekatan kontrol kualitas yang memanfaatkan teknik-teknik statistik untuk memantau dan mengontrol suatu proses produksi. SPC digunakan untuk mengukur, memahami, dan mengontrol tingkat variasi pada bahan yang dibeli, layanan, proses, maupun produk, serta membandingkannya dengan spesifikasi yang telah ditentukan sebelumnya \cite{Oakland2003}. Tujuan utama dari SPC adalah menjaga konsistensi produk serta mengurangi variabilitas pada produk, waktu pengiriman, cara kerja, bahan, sikap manusia, peralatan, dan penggunaannya \cite{Oakland2003}. Selain itu, SPC dapat digunakan untuk memastikan bahwa proses berjalan dalam kondisi stabil dan terkendali sehingga produk yang dihasilkan sesuai dengan spesifikasi yang telah ditetapkan atau ditargetkan oleh suatu perusahaan. Stabilitas proses dan kualitas produk penting untuk dianalisis dan dievaluasi karena setiap proses secara alami memiliki variasi. Jika variasi terlalu besar, ia dapat mengganggu konsistensi kualitas sehingga sulit dilakukan prediksi. 
+	
+	Informasi mentah dari dataset dianalisis dengan SPC untuk mendapatkan informasi baru yang menggambarkan kondisi proses secara keseluruhan. Beberapa visualisasi yang dapat digunakan dalam analisis SPC, yaitu: (1) \textit{process flowcharting}, menggambarkan langkah-langkah proses yang dilakukan; (2) \textit{check sheets} atau \textit{tally charts} untuk mencatat frekuensi terjadinya suatu kegiatan atau kejadian; (3) \textit{histograms} yang menunjukkan distribusi dan pola variasi data; (4) \textit{graphs} untuk menggambarkan variasi data terhadap waktu; (5) Pareto \textit{analysis} untuk memprioritaskan masalah yang paling signifikan; (6) \textit{cause and effect analysis} untuk mengidentifikasi penyebab masalah; (7) \textit{scatter diagrams} untuk mengeksplorasi hubungan antar variabel; (8) dan \textit{control charts} untuk memantau variasi proses dari waktu ke waktu \cite{Oakland2003, Attaqwa2021}.
+	
+	Konsep mendasar dari SPC adalah pengendalian variasi yang terjadi selama berjalannya suatu proses. Variasi dapat dibedakan menjadi dua jenis, yaitu \textit{common cause variation} yang \textit{inherent} (melekat) dalam proses itu sendiri, dan \textit{special cause variation} yang muncul karena ada perubahan nyata atau kejadian khusus yang tidak normal, contohnya seperti fluktuasi kualitas bahan baku, kelalaian operator, atau kerusakan alat \cite{Oakland2003}. Jika hanya terdapat \textit{common cause variation}, maka output dari suatup roses akan membentuk distribusi yang stabil dari waktu ke waktu sehingga dapat diprediksi. Sebaliknya, jika terdapat \textit{special cause variation}, output dari suatu proses tidak akan stabil sehingga tidak dapat diprediksi. Untuk memantau dan mengidentifikasi jenis variasi tersebut, digunakan \textit{control chart} yang berfungsi untuk mendeteksi perubahan kinerja suatu proses secara dinamis. Hasil pengukuran pada \textit{control chart} umumnya terbagi dalam tiga zona, yaitu zona tanpa tindakan (menunjukkan hanya ada \textit{common causes variation}), zona peringatan yang memerlukan pengumpulan informasi tambahan, dan zona tindakan yang mengindikasikan adanya \textit{special cause variation} \cite{Oakland2003}.
+	
+	Analisis ini perlu disertai adanya nilai pusat (\textit{central value}, CL) sebagai pembeda antara \textit{accuracy} dan \textit{precision} yang hanya dapat ditentukan dari sejumlah hasil pengukuran. Terdapat tiga ukuran utama untuk CL suatu distribusi atau \textit{accuracy}, yaitu \textit{mean}, \textit{median}, dan \textit{modus}. Pada distribusi simetris, ketiga nilai ini identik, sedangkan pada distribusi asimetris atau skewed, hubungan perkiraannya adalah $mean - modus = 3 \times (mean - median)$. Untuk ukuran penyebaran (\textit{spread}) atau ketelitian (\textit{precision}), dapat digunakan \textit{range} (selisih antara nilai tertinggi dan terendah) dan \textit{standard deviation} \cite{Oakland2003}. 
+	
+	\subsection{IMR \textit{Chart}}
+	
+	\section{Kapabilitas Proses}
+	
+	%bab4
+	\chapter{METODOLOGI}
+	\section{Waktu dan Tempat}
+	\section{Pendekatan Penelitian}
+	\section{Perangkat Lunak dan Dokumen Referensi}
+	\section{Prosedur Penelitian}
+	\subsection{Studi Alur Proses Produksi HDCA}
+	\subsection{Pengumpulan Data Historis}
+	\subsection{Analisis Stabilitas dan Kapabilitas Proses}
+	\subsection{Analisis Agregat: Kinerja Produksi Bulanan}
+	
+	%bab5
+	\chapter{HASIL DAN PEMBAHASAN}
+	\section{Alur Proses Produksi Section 3}
+	\section{Hasil Analisis Stabilitas dan Kapabilitas Proses}
+	\section{Hasil Analisis Agregat: Kinerja Produksi Bulanan}
+	
+	%bab6
+	\chapter{PENUTUP}
+	\section{Kesimpulan}
+	\section{Saran}
+	
+	%daftar pustaka
+	\newpage
+	\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+	\begin{center}
+		\textbf{DAFTAR PUSTAKA}\\
+	\end{center}
+	\begin{thebibliography}{9}
+		\bibitem{Attaqwa2021}
+		Attaqwa Y, Hamidiyah A, Ekoanindyo FA. Product Quality Control Analysis with Statistical Process Control (SPC) Method in Weaving Section (Case Study PT.I). \textit{International Journal of Computer Information System (IJCIS)}. 2021;2(3):86-92. doi:10.29040/ijcis.v2i3.43
+		\bibitem{Oakland2003}
+		Oakland, JS. \textit{Statistical Process Control}. 5th ed. Oxford: Butterworth-Heinemann; 2003.
+		
+		
+	\end{thebibliography}
+	
+	%lampiran
+	\appendix
+	\chapter{Skrip MATLAB}
+	\chapter{Skrip LaTeX}
+	
+\end{document}
